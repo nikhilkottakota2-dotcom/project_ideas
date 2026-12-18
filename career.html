@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183a31">
+  <title>Career Workspace | Campus Compass</title>
+  <link rel="stylesheet" href="career.css">
+  <script defer src="career-data.js"></script>
+  <script defer src="career-core.js"></script>
+  <script defer src="career-ui.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="logo">✳</span><span>Campus Compass<small>Career Intelligence</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+      <nav id="nav" aria-label="Workspace sections">
+        <div class="nav-caption">WORKSPACE</div>
+        <button data-view="dashboard"><span>◫</span> Dashboard</button>
+        <button data-view="profile"><span>◎</span> My profile</button>
+        <button data-view="career"><span>◇</span> Career ambition</button>
+        <button data-view="skills"><span>▤</span> My skills</button>
+        <button data-view="courses"><span>▥</span> Courses</button>
+        <div class="nav-caption">OPPORTUNITIES</div>
+        <button data-view="opportunities"><span>⌕</span> Opportunities</button>
+        <button data-view="matching"><span>⇄</span> Career matching</button>
+        <button data-view="interview"><span>◉</span> Mock interviews</button>
+        <button data-view="applications"><span>✎</span> Application tracker</button>
+        <button data-view="evidence"><span>✓</span> Evidence ledger</button>
+        <button data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <a class="side-link" href="architecture.html">Architecture guide ↗</a>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div><span class="overline">CAMPUS COMPASS</span><div class="crumb" id="crumb">Dashboard</div></div><span class="mode">Local workspace</span></header>
+      <div id="view" class="view" aria-live="polite"></div>
+      <footer>Campus Compass · Career workspace · Rules-based prototype</footer>
+    </main>
+  </div>
+</body>
+</html>

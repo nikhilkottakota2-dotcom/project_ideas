@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Platform architecture | Campus Compass</title><link rel="stylesheet" href="career.css"></head>
+<body><main class="view" style="max-width:1040px">
+  <div class="actions"><a class="secondary" href="index.html">← Project overview</a><a class="primary" href="career.html">Career workspace</a><a class="secondary" href="build.html">Original build guide</a></div>
+  <section class="hero-panel" style="margin-top:24px"><div class="eyebrow">Architecture and delivery</div><h1>Campus Compass platform</h1><p>A modular career workspace connecting academic context, skill development, evidence, opportunities and application preparation.</p></section>
+  <section><div class="section-head"><h2>System boundaries</h2></div><div class="grid three">
+    <article class="card"><h3>1 · Student experience</h3><p class="muted">The responsive workspace provides editable profiles, roadmaps, course links, listing comparisons, practice interviews and a tracker.</p><span class="status">Available locally</span></article>
+    <article class="card"><h3>2 · Workflow coordinator</h3><p class="muted">JavaScript runs the local roadmap, matching, interview and draft rules in the browser.</p><span class="status">Available locally</span></article>
+    <article class="card"><h3>3 · Data and evidence</h3><p class="muted">The prototype stores workspace entries in the browser. Course references carry a provider link and review date. Listings and evidence are added by the student.</p><span class="status warn">Human review</span></article>
+  </div></section>
+  <section><div class="section-head"><h2>Logical agent responsibilities</h2></div><div class="card table-wrap"><table><thead><tr><th>Workflow</th><th>Logical roles</th><th>Current implementation</th></tr></thead><tbody>
+    <tr><td>Student profile</td><td>1 · Student Profile</td><td>Editable profile and self-recorded skill evidence.</td></tr>
+    <tr><td>Career planning</td><td>2 · Career Ambition, 3 · Skill Gap, 11 · Career Roadmap</td><td>Custom ambitions, curated baselines, and strict topic lists entered from a source matching the student's board, scheme, branch and semester.</td></tr>
+    <tr><td>Learning resources</td><td>4 · Course Recommendation</td><td>Provider-linked catalog ranked by overlap with skill gaps.</td></tr>
+    <tr><td>Opportunity intake</td><td>5 · Opportunity Discovery, 6 · Extraction, 7 · Source Verification, 8 · Evidence Auditor</td><td>Manual source entry and evidence ledger. Automated source discovery and independent verification remain future integrations.</td></tr>
+    <tr><td>Matching</td><td>9 · Eligibility, 10 · Career Matching</td><td>Explicit course criteria and skill-name comparison. Other eligibility conditions need review.</td></tr>
+    <tr><td>Interview practice</td><td>12 · Interview Planner, 13 · Question Generation, 14 · Adaptive Interview, 15 · Answer Evaluation, 16 · Feedback</td><td>Question templates, self-assessment and adaptive follow-ups.</td></tr>
+    <tr><td>Preparation and delivery</td><td>17 · Application Assistant, 18 · Notification</td><td>Editable draft and manual tracker. Live alert delivery and external submission are not connected.</td></tr>
+  </tbody></table></div></section>
+  <section><div class="section-head"><h2>Data flow</h2></div><div class="grid two">
+    <article class="card"><h3>From ambition to learning</h3><p>Profile → selected career → compare recorded levels to the baseline → identify gaps → link relevant learning resources → student chooses a project.</p><p class="hint">Levels are planning estimates. A demonstrated skill remains self-recorded until independently reviewed.</p></article>
+    <article class="card"><h3>From listing to draft</h3><p>Original listing → enter requirements and source → compare course criteria and skills → review gaps → prepare draft → student edits and submits through the provider.</p><p class="hint">No application is automatically submitted. A match does not establish full eligibility.</p></article>
+  </div></section>
+  <section><div class="section-head"><h2>Technology choices</h2></div><div class="card table-wrap"><table><thead><tr><th>Area</th><th>Prototype</th><th>Later deployment option</th></tr></thead><tbody>
+    <tr><td>Interface</td><td>Responsive HTML, CSS and JavaScript for static hosting</td><td>React or Next.js with Tailwind when a larger team needs shared components</td></tr>
+    <tr><td>Data</td><td>Browser storage and a curated catalog</td><td>Keep catalog files alongside the site</td></tr>
+    <tr><td>Processing</td><td>Local JavaScript rules</td><td>Extend the rules and source records as needed</td></tr>
+    <tr><td>Hosting</td><td>Static HTML, CSS and JavaScript</td><td>GitHub Pages or another static host</td></tr>
+  </tbody></table></div></section>
+  <section><div class="section-head"><h2>Delivery sequence</h2></div><div class="grid two">
+    <article class="card"><h3>Days 1–5 · Foundation</h3><p>Review existing pages, define the profile and skill records, build the workspace and career baseline.</p></article>
+    <article class="card"><h3>Days 6–10 · Learning and listings</h3><p>Connect provider resources, add source records and compare explicit eligibility criteria. Review ambiguous matches.</p></article>
+    <article class="card"><h3>Days 11–15 · Preparation</h3><p>Add interview practice, editable drafts and evidence history. Check the main workflows.</p></article>
+    <article class="card"><h3>Days 16–20 · Pilot preparation</h3><p>Review real source agreements, evaluate with students, measure performance and document remaining integrations.</p></article>
+  </div></section>
+  <div class="notice">The target of 100 students and 20–30 simultaneous users remains a capacity goal. This prototype has no measured production capacity, live listing feed or college account integration.</div>
+</main></body></html>
