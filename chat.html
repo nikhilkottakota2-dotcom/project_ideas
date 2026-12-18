@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Campus Compass</title>
+<style>
+:root{--ink:#25382f;--muted:#64746a;--green:#426851;--paper:#f6f7f1;--line:#dfe6dc;--mint:#e7efe5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:var(--green)}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:10px 14px}button:hover,a:hover{color:#31593e}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9ab49a;outline-offset:2px}
+header{height:68px;border-bottom:1px solid var(--line);background:white;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.brand{font-weight:800;font-size:19px;letter-spacing:-.7px;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center}.mark{background:var(--green);color:white;border-radius:11px;width:34px;height:34px;display:grid;place-items:center}.back{font-size:13px;text-decoration:none}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr) 280px;max-width:1600px;margin:auto;min-height:calc(100dvh - 68px)}aside{padding:24px 18px;background:#f0f3eb}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line);background:#fafbf7}.eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-1.8px}h2{font-size:18px;letter-spacing:-.5px}h3{font-size:14px}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:650}.primary:hover{background:#335440;color:white}.wide{width:100%;text-align:left}.stack{display:grid;gap:9px;margin-top:14px}.panel{border:1px solid var(--line);border-radius:15px;background:white;padding:15px;margin-top:18px}.small{font-size:12px;color:var(--muted)}.divider{border:0;border-top:1px solid var(--line);margin:24px 0}.tag{display:inline-block;border-radius:20px;background:var(--mint);color:var(--green);padding:4px 9px;font-size:11px;font-weight:650}.chat{display:flex;flex-direction:column;min-width:0;height:calc(100dvh - 68px);min-height:480px;background:white}.scroll{flex:1;overflow:auto;padding:clamp(18px,4vw,48px)}.intro{max-width:680px;margin:clamp(8px,5vh,55px) auto 24px}.orb{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:var(--mint);color:var(--green);font-size:27px;margin-bottom:18px}.intro p{color:var(--muted);margin-top:12px;max-width:540px}.suggest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.suggest button{text-align:left;padding:15px;border-radius:15px;background:#f8faf5}.suggest b,.suggest span{display:block}.suggest span{font-size:12px;color:var(--muted);margin-top:4px}.messages{max-width:680px;margin:auto}.message{margin:16px 0;padding:15px 17px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap}.user{background:var(--mint);margin-left:12%}.assistant{background:#f6f8f3;border:1px solid var(--line);margin-right:5%}.speaker{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}.sourceLink{display:block;font-size:13px;margin-top:8px}.composer{border-top:1px solid var(--line);padding:16px clamp(16px,4vw,42px) 12px}.composebox{display:flex;align-items:end;gap:8px;border:1px solid #cbd7ca;border-radius:16px;padding:8px;background:white}.composebox textarea{resize:vertical;min-height:43px;max-height:140px;border:0;flex:1;min-width:0;padding:9px;background:transparent;color:var(--ink)}.foot{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}.source{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:white}.source a{font-size:12px}.source h3{margin:5px 0}.source button{font-size:11px;padding:5px 8px;margin-top:7px}dialog{border:1px solid var(--line);border-radius:20px;color:var(--ink);width:min(460px,94vw);padding:22px}dialog::backdrop{background:#26382f66}label{display:grid;gap:4px;margin:12px 0;font-size:13px;font-weight:600}input,select,label textarea{padding:9px;border:1px solid #cbd7ca;border-radius:9px;min-width:0;background:white;color:var(--ink)}.row{display:flex;gap:8px;justify-content:end;margin-top:16px}.mobileSources{display:none}.error{color:#9b362b;font-size:12px}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:1/-1;border-top:1px solid var(--line)}.mobileSources{display:inline-block}.chat{height:calc(100dvh - 68px)}}@media(max-width:650px){header{padding:0 14px}.layout{display:flex;flex-direction:column}.left{display:none}.chat{height:calc(100dvh - 68px);min-height:400px}.suggest{grid-template-columns:1fr}.scroll{padding:16px}.intro{margin:8px auto}.right{padding:18px}.back{font-size:11px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><span class="mark">✳</span>Campus Compass</a><div><button id="quickAdd" style="padding:6px 10px">＋ Source</button> <a class="back" href="career.html">Dashboard ↗</a> <a class="back" href="index.html">Overview</a></div></header>
+<div class="layout">
+<aside class="left"><div class="eyebrow">Student workspace</div><h2 style="margin-top:8px">Campus assistant</h2>
+<div class="stack"><button class="primary wide" id="newChat">＋ New conversation</button><button class="wide" id="profileBtn">Student profile</button><button class="wide" id="addBtn">＋ Add source</button><a class="wide" href="career.html">◫ Career dashboard ↗</a><a class="wide" href="opportunities.html">Opportunity Desk ↗</a><a class="wide" href="build.html">Build guide ↗</a></div>
+<hr class="divider"><div class="eyebrow">Your profile</div><div class="panel" id="profileSummary"></div>
+</aside>
+<main class="chat"><div class="scroll" id="scroll">
+<div class="intro" id="intro"><div class="orb">✳</div><div class="eyebrow">Campus Compass assistant</div><h1>What would you like to know?</h1><p>Explore campus notices, deadlines and opportunities. Ask a question or add a source to search its details.</p>
+<div class="suggest"><button data-ask="Show campus notices"><b>▤ Campus notices</b><span>Find circulars and exam updates</span></button><button data-ask="Show internships"><b>⌘ Internships</b><span>Explore career opportunities</span></button><button data-ask="Show scholarship deadlines"><b>◇ Scholarships</b><span>Check available funding</span></button><button data-ask="Show workshops and hackathons"><b>✳ Events</b><span>Find workshops and competitions</span></button></div>
+<div class="row"><button id="mobileProfile">Edit profile</button><button id="mobileAdd">＋ Add source</button><button class="mobileSources" id="showSources">Sources ↓</button></div>
+</div>
+<div class="messages" id="messages" aria-live="polite"></div></div>
+<form class="composer" id="askForm"><div class="composebox"><textarea id="question" rows="1" aria-label="Ask Campus Compass" placeholder="Ask about notices, events or deadlines…" required></textarea><button class="primary" type="submit">Send ↑</button></div><div class="foot">Interactive prototype · Local source search · Check original sources</div></form>
+</main>
+<aside class="right" id="sources"><div class="eyebrow">Reference library</div><h2>Sources</h2><p class="small">Answers use the text saved in this browser. Examples are fictional.</p><button id="addRight" style="margin-top:12px">＋ Add source</button><div id="sourceList"></div></aside>
+</div>
+<dialog id="profileDialog"><form id="profileForm"><h2>Student profile</h2><p class="small">Optional details stay in this browser.</p><label>College<input id="college" maxlength="100"></label><label>Branch or course<input id="branch" maxlength="100"></label><label>Semester<input id="semester" maxlength="20"></label><label>Skills or interests<input id="skills" maxlength="200"></label><div class="row"><button type="button" data-close="profileDialog">Cancel</button><button class="primary">Save profile</button></div></form></dialog>
+<dialog id="sourceDialog"><form id="sourceForm"><h2>Add a source</h2><p class="small">Paste text from a notice and keep its original link. Links are not fetched automatically.</p><label>Title<input id="sourceTitle" required maxlength="160"></label><label>Category<select id="category"><option>College circular</option><option>Examination</option><option>Internship</option><option>Scholarship</option><option>Workshop</option><option>Hackathon</option><option>Technical fest</option><option>Seminar</option><option>Competition</option></select></label><label>Original URL<input id="sourceUrl" type="url" placeholder="https://college.edu/notice" required></label><label>Publication date, if stated<input id="published" type="date"></label><label>Deadline, if stated<input id="deadline" type="date"></label><label>Source text<textarea id="sourceText" rows="4" required maxlength="12000"></textarea></label><p class="error" id="sourceError"></p><div class="row"><button type="button" data-close="sourceDialog">Cancel</button><button class="primary">Save source</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const examples=[
+ {title:"Internal assessment schedule",category:"Examination",text:"Computer Engineering semester 3 internal assessments are planned. Check the official notice for the final timetable.",example:true},
+ {title:"Web development internship",category:"Internship",text:"An introductory web development internship for students with HTML and CSS skills. Deadline is not provided in this example.",example:true},
+ {title:"Student merit scholarship",category:"Scholarship",text:"A scholarship example for eligible students. Eligibility and deadline have not been confirmed.",example:true},
+ {title:"Campus coding workshop",category:"Workshop",text:"A beginner coding workshop and hackathon preparation session. Date is not provided in this example.",example:true}
+];
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+const workspace=read("campus-compass-workspace-v1",{});
+let saved=read("cc_sources",[]), profile={...(workspace.profile||{}),...read("cc_profile",{})};
+const dashboardSources=(workspace.listings||[]).filter(l=>l.title && /^https?:\/\//i.test(l.url||"")).map(l=>({title:l.title,category:l.type||"Opportunity",url:l.url,deadline:l.deadline||"",text:[l.organization,l.skills,l.qualification,l.location].filter(Boolean).join(" · ")||"Listing details are available in the dashboard.",dashboard:true}));
+function persist(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{alert("Browser storage is unavailable. Changes will last only for this session.")}}
+function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function allSources(){return [...saved,...dashboardSources,...examples]}
+function render(){
+ let p=$("profileSummary");p.replaceChildren(el("b",profile.college||"No college added"),el("p",[profile.branch,profile.semester&&"Semester "+profile.semester].filter(Boolean).join(" · ")||"Set your course details","small"));
+ let list=$("sourceList");list.replaceChildren();
+ allSources().forEach((s,i)=>{let box=el("div",undefined,"source");box.append(el("span",s.example?"Fictional example":s.category,"tag"),el("h3",s.title),el("p",s.example?"Illustrative only":s.published?"Published "+s.published:"Publication date unknown","small"));
+ if(s.url){let a=el("a","Original source ↗");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";box.append(a);if(s.dashboard){list.append(box);return}let b=el("button","Remove");b.onclick=()=>{saved.splice(i,1);persist("cc_sources",saved);render()};box.append(b)}list.append(box)});
+}
+function openProfile(){for(const k of ["college","branch","semester","skills"])$(k).value=profile[k]||"";$("profileDialog").showModal()}
+for(const id of ["profileBtn","mobileProfile"])$(id).onclick=openProfile;
+for(const id of ["addBtn","mobileAdd","addRight","quickAdd"])$(id).onclick=()=>$("sourceDialog").showModal();
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$("profileForm").onsubmit=e=>{e.preventDefault();profile=Object.fromEntries(["college","branch","semester","skills"].map(k=>[k,$(k).value.trim()]));persist("cc_profile",profile);$("profileDialog").close();render()};
+$("sourceForm").onsubmit=e=>{e.preventDefault();let url;try{url=new URL($("sourceUrl").value);if(!["http:","https:"].includes(url.protocol))throw Error()}catch{$("sourceError").textContent="Enter a valid HTTP or HTTPS URL.";return}
+ if(saved.some(s=>s.url===url.href)){$("sourceError").textContent="This URL is already saved.";return}
+ saved.unshift({title:$("sourceTitle").value.trim(),category:$("category").value,url:url.href,published:$("published").value,deadline:$("deadline").value,text:$("sourceText").value.trim()});persist("cc_sources",saved);$("sourceForm").reset();$("sourceError").textContent="";$("sourceDialog").close();render();};
+$("showSources").onclick=()=>$("sources").scrollIntoView({behavior:"smooth"});
+let last=[];
+const groups=[["examination","exam","assessment","timetable"],["internship","intern"],["scholarship","funding"],["workshop"],["hackathon"],["circular","notice","campus updates"],["seminar"],["competition"],["fest"]];
+const stop=new Set("show what when where which are the for my me a an is about and any find tell please can do does deadline deadlines date dates campus college updates notices information source sources".split(" "));
+function words(t){return t.toLowerCase().match(/[a-z0-9]+/g)||[]}
+function answer(q){
+ let lower=q.toLowerCase(), terms=words(q).filter(w=>!stop.has(w)), requested=groups.filter(g=>g.some(w=>lower.includes(w)));
+ let matches=allSources().map(s=>{let hay=(s.title+" "+s.category+" "+s.text).toLowerCase();let score=terms.filter(w=>hay.includes(w)).length;let category= requested.some(g=>g.some(w=>(s.category+" "+s.title).toLowerCase().includes(w)));return {s,score:score+(category?5:0),category}}).filter(x=>requested.length?x.category:x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.s);
+ if(!matches.length && /more|details|that|those/i.test(q))matches=last;
+ if(!matches.length && /all|latest|everything/i.test(q))matches=allSources();
+ if(!matches.length)return {text:"I couldn’t find a matching saved source. Try a category such as internships or add the original notice text.",refs:[]};
+ last=matches.slice(0,5);
+ let deadline=/deadline|when|date|due/i.test(q);
+ let lines=last.map(s=>s.title+" · "+s.category+(s.example?" [Fictional example]":"")+"\n"+(deadline?"Deadline: "+(s.deadline||"Not recorded")+"\n":"")+s.text.slice(0,450)+(s.text.length>450?"…":"")+"\nPublication: "+(s.published||"Unknown")+" · Verification: "+(s.example?"Example only":"User-provided, unverified"));
+ return {text:lines.join("\n\n"),refs:last};
+}
+function message(role,txt,refs=[]){let box=el("div",undefined,"message "+role);box.append(el("div",role==="user"?"You":"Campus Compass","speaker"),el("div",txt));refs.forEach(s=>{if(s.url){let a=el("a","↗ "+s.title,"sourceLink");a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";box.append(a)}});$("messages").append(box);$("scroll").scrollTop=$("scroll").scrollHeight}
+function ask(q){q=q.trim();if(!q)return;$("intro").style.display="none";message("user",q);let a=answer(q);message("assistant",a.text,a.refs);$("question").value=""}
+$("askForm").onsubmit=e=>{e.preventDefault();ask($("question").value)};
+$("question").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($("question").value)}};
+document.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>ask(b.dataset.ask));
+$("newChat").onclick=()=>{$("messages").replaceChildren();$("intro").style.display="";last=[];$("question").focus()};
+render();
+</script>
+</body></html>
